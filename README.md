@@ -1,4 +1,4 @@
-# Bộ nhân mul16 – <Dang Tien Dung>, <77482403178>
+# Bộ nhân mul16 – <Dang Tien Dung>, <77482403178> (sua tren GitHub)
 
 Repo `lab3-<MSSV>`: Lab 3, sau đó dùng tiếp cho các lab bộ nhân. Đặc tả: `doc/dac-ta.md`.
 
