@@ -31,6 +31,23 @@ logic [2*W-1:0] acc;
 logic [2*W-1:0] mcand;
 logic [W-1:0] mplier;
 logic [CW-1:0] cnt;
+
+// ---------- Bo dieu khien ----------
+always_ff @(posedge clk) begin
+    if (rst) state <= IDLE;
+    else     state <= state_next;
+end
+
+always_comb begin
+    state_next = state;
+    case (state)
+        IDLE: if (req_valid) state_next = CALC;
+        CALC: if (cnt == LAST[CW-1:0]) state_next = DONE;
+        DONE: if (resp_ready) state_next = IDLE;
+        default: state_next = IDLE;
+    endcase
+end
+
     assign req_ready  = 1'b0;
     assign resp_valid = 1'b0;
     assign p       = '0;
