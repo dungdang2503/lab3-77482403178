@@ -64,7 +64,7 @@ always_ff @(posedge clk) begin
 end
 
 
-    assign req_ready  = 1'b0;
-    assign resp_valid = 1'b0;
-    assign p       = '0;
+    assign req_ready = (state == IDLE);
+    assign resp_valid = (state == DONE);
+    assign p = acc;
 endmodule
